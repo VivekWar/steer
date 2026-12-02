@@ -1,0 +1,7 @@
+{
+  "name": "steer",
+  "version": "0.1.0",
+  "description": "You make the decisions, Claude Code does the typing. Claude brings every design choice and file plan to a localhost dashboard, logs your answers, and keeps a map of what each file is for.",
+  "license": "MIT",
+  "keywords": ["decisions", "planning", "dashboard", "learning"]
+}

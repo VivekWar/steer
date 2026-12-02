@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+<title>steer</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="pane left" aria-label="Projects">
+    <header class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <span class="wordmark">steer</span>
+      <span class="conn" id="conn" title="Connecting…"></span>
+    </header>
+    <div class="section-label">Projects</div>
+    <nav class="projects" id="projects"></nav>
+    <footer class="left-foot">
+      <button class="ghost" id="alerts-btn" type="button">Desktop alerts: off</button>
+      <button class="ghost" id="theme-btn" type="button">Theme: system</button>
+      <button class="ghost" id="keys-btn" type="button">Shortcuts <kbd>?</kbd></button>
+    </footer>
+  </aside>
+  <div class="gutter" data-resize="left" role="separator" aria-orientation="vertical"></div>
+
+  <main class="pane center">
+    <header class="project-head" id="project-head"></header>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="inbox" type="button">Inbox <span class="count" id="inbox-count"></span></button>
+      <button role="tab" data-tab="activity" type="button">Activity</button>
+      <button role="tab" data-tab="decisions" type="button">Decisions</button>
+    </div>
+    <section class="tab-body" id="tab-inbox" data-tab-body="inbox"></section>
+    <section class="tab-body" id="tab-activity" data-tab-body="activity" hidden></section>
+    <section class="tab-body" id="tab-decisions" data-tab-body="decisions" hidden></section>
+  </main>
+
+  <div class="gutter" data-resize="right" role="separator" aria-orientation="vertical"></div>
+  <aside class="pane right" aria-label="Files">
+    <header class="files-head">
+      <div class="files-title">
+        <span>Files</span>
+        <span class="muted small" id="files-stats"></span>
+      </div>
+      <div class="files-tools">
+        <input id="file-filter" type="search" placeholder="Filter files or purposes  /" autocomplete="off" spellcheck="false">
+        <label class="check"><input type="checkbox" id="touched-only"> Changed</label>
+      </div>
+    </header>
+    <div class="tree" id="tree"></div>
+    <div class="gutter-h" data-resize="detail" role="separator" aria-orientation="horizontal"></div>
+    <section class="file-detail" id="file-detail"></section>
+  </aside>
+</div>
+
+<div class="overlay" id="keys" hidden>
+  <div class="sheet" role="dialog" aria-label="Keyboard shortcuts">
+    <h2>Keyboard</h2>
+    <dl class="keys">
+      <dt><kbd>1</kbd>–<kbd>6</kbd></dt><dd>Pick an option in the first open question</dd>
+      <dt><kbd>⌘/Ctrl</kbd> <kbd>Enter</kbd></dt><dd>Submit the focused card</dd>
+      <dt><kbd>i</kbd> <kbd>a</kbd> <kbd>d</kbd></dt><dd>Inbox, Activity, Decisions</dd>
+      <dt><kbd>[</kbd> <kbd>]</kbd></dt><dd>Previous or next project</dd>
+      <dt><kbd>/</kbd></dt><dd>Filter files</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close this, or leave a text field</dd>
+    </dl>
+    <button class="btn" type="button" data-close>Close</button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

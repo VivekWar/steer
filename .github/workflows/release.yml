@@ -1,0 +1,59 @@
+# Push a tag like v0.1.0 (matching plugin/VERSION) to build every platform
+# and publish the binaries the plugin launcher downloads.
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-14, target: aarch64-apple-darwin, asset: steer-macos-arm64 }
+          - { os: macos-14, target: x86_64-apple-darwin, asset: steer-macos-x64 }
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl, asset: steer-linux-x64 }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, asset: steer-linux-arm64 }
+          - { os: windows-2022, target: x86_64-pc-windows-msvc, asset: steer-windows-x64.exe }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches plugin/VERSION and Cargo.toml
+        shell: bash
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          test "$v" = "$(cat plugin/VERSION)" || { echo "plugin/VERSION is $(cat plugin/VERSION), tag is $v"; exit 1; }
+          grep -q "^version = \"$v\"" Cargo.toml || { echo "Cargo.toml version does not match $v"; exit 1; }
+      - if: contains(matrix.target, 'musl')
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      - run: rustup target add ${{ matrix.target }}
+      - run: cargo build --release --locked --target ${{ matrix.target }}
+      - shell: bash
+        run: |
+          src="target/${{ matrix.target }}/release/steer"
+          [ -f "$src.exe" ] && src="$src.exe"
+          cp "$src" "${{ matrix.asset }}"
+          ./${{ matrix.asset }} version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: ${{ matrix.asset }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - run: |
+          cd dist && sha256sum steer-* > SHA256SUMS && cd ..
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes \
+            || gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}

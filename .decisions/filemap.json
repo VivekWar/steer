@@ -1,0 +1,140 @@
+{
+  "files": {
+    ".claude-plugin/marketplace.json": {
+      "by": "claude",
+      "purpose": "Lets /plugin marketplace add install the plugin from this repo",
+      "updated": "2026-12-02"
+    },
+    ".github/workflows/ci.yml": {
+      "by": "claude",
+      "purpose": "Build, test and lint on Linux, macOS and Windows",
+      "updated": "2026-12-02"
+    },
+    ".github/workflows/release.yml": {
+      "by": "claude",
+      "purpose": "Build binaries for five platforms on a version tag and publish them",
+      "updated": "2026-12-02"
+    },
+    ".gitignore": {
+      "by": "claude",
+      "purpose": "Keeps build output out of git",
+      "updated": "2026-12-02"
+    },
+    "Cargo.lock": {
+      "by": "claude",
+      "purpose": "Pinned dependency versions",
+      "updated": "2026-12-02"
+    },
+    "Cargo.toml": {
+      "by": "claude",
+      "purpose": "Crate manifest and release build profile",
+      "updated": "2026-12-02"
+    },
+    "LICENSE": {
+      "by": "claude",
+      "purpose": "MIT license",
+      "updated": "2026-12-02"
+    },
+    "README.md": {
+      "by": "claude",
+      "purpose": "What steer is, how to install and use it",
+      "updated": "2026-12-02"
+    },
+    "plugin/.claude-plugin/plugin.json": {
+      "by": "claude",
+      "purpose": "Plugin manifest",
+      "updated": "2026-12-02"
+    },
+    "plugin/.mcp.json": {
+      "by": "claude",
+      "purpose": "Registers the steer MCP server with Claude Code",
+      "updated": "2026-12-02"
+    },
+    "plugin/VERSION": {
+      "by": "claude",
+      "purpose": "Release version the launcher downloads",
+      "updated": "2026-12-02"
+    },
+    "plugin/bin/steer": {
+      "by": "claude",
+      "purpose": "Launcher; picks or downloads the steer binary for this OS and CPU",
+      "updated": "2026-12-02"
+    },
+    "plugin/commands/map.md": {
+      "by": "claude",
+      "purpose": "/steer:map: have Claude describe every undescribed file",
+      "updated": "2026-12-02"
+    },
+    "plugin/commands/open.md": {
+      "by": "claude",
+      "purpose": "/steer:open: open the dashboard",
+      "updated": "2026-12-02"
+    },
+    "plugin/commands/plan.md": {
+      "by": "claude",
+      "purpose": "/steer:plan: surface every decision, then propose files, before coding",
+      "updated": "2026-12-02"
+    },
+    "plugin/hooks/hooks.json": {
+      "by": "claude",
+      "purpose": "Registers steer on Claude Code hook events",
+      "updated": "2026-12-02"
+    },
+    "src/hook.rs": {
+      "by": "claude",
+      "purpose": "Hook handler; forwards Claude Code events and injects the policy at session start",
+      "updated": "2026-12-02"
+    },
+    "src/http.rs": {
+      "by": "claude",
+      "purpose": "Minimal HTTP/1.1 request parser and client on the standard library",
+      "updated": "2026-12-02"
+    },
+    "src/main.rs": {
+      "by": "claude",
+      "purpose": "Command-line entry point; routes serve, mcp, hook, open, status, stop",
+      "updated": "2026-12-02"
+    },
+    "src/mcp.rs": {
+      "by": "claude",
+      "purpose": "MCP server over stdio; defines Claude's tools and waits for the user's answer",
+      "updated": "2026-12-02"
+    },
+    "src/server.rs": {
+      "by": "claude",
+      "purpose": "Dashboard server: HTTP routes, live updates, pending questions, activity feed, file listing",
+      "updated": "2026-12-02"
+    },
+    "src/store.rs": {
+      "by": "claude",
+      "purpose": "Reads and writes .decisions/ files and the project registry",
+      "updated": "2026-12-02"
+    },
+    "src/util.rs": {
+      "by": "claude",
+      "purpose": "Policy text, config, paths, time formatting, starting the server, opening the browser",
+      "updated": "2026-12-02"
+    },
+    "ui/app.css": {
+      "by": "claude",
+      "purpose": "Dashboard styles and light/dark color tokens",
+      "updated": "2026-12-02"
+    },
+    "ui/app.js": {
+      "by": "claude",
+      "purpose": "Dashboard logic: live state, decision and plan cards, activity, decisions, file tree",
+      "updated": "2026-12-02"
+    },
+    "ui/favicon.svg": {
+      "by": "claude",
+      "purpose": "Browser tab icon",
+      "updated": "2026-12-02"
+    },
+    "ui/index.html": {
+      "by": "claude",
+      "purpose": "Dashboard page skeleton: three panes, tabs, shortcut sheet",
+      "updated": "2026-12-02"
+    }
+  },
+  "version": 1
+}

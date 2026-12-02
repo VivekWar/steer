@@ -1,0 +1,70 @@
+#!/bin/sh
+# steer launcher. Finds the steer binary for this OS and CPU, downloading it
+# once from the GitHub release that matches ../VERSION, then runs it.
+#
+# Override with STEER_BIN=/path/to/steer (for example a local cargo build).
+
+REPO="${STEER_REPO:-VivekWar/steer}"
+
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+VERSION=$(cat "$ROOT/VERSION" 2>/dev/null || echo "0.0.0")
+
+# Hooks must never fail loudly: Claude Code keeps working without steer.
+fail() {
+  echo "steer: $1" >&2
+  case "$CMD" in hook) exit 0 ;; *) exit 1 ;; esac
+}
+CMD="$1"
+
+if [ -n "$STEER_BIN" ]; then
+  [ -x "$STEER_BIN" ] || fail "STEER_BIN=$STEER_BIN is not executable"
+  exec "$STEER_BIN" "$@"
+fi
+
+case "$(uname -s)" in
+  Darwin) os=macos ;;
+  Linux) os=linux ;;
+  MINGW*|MSYS*|CYGWIN*|Windows_NT) os=windows ;;
+  *) fail "unsupported OS $(uname -s). Build from source and set STEER_BIN." ;;
+esac
+case "$(uname -m)" in
+  x86_64|amd64) arch=x64 ;;
+  arm64|aarch64) arch=arm64 ;;
+  *) fail "unsupported CPU $(uname -m). Build from source and set STEER_BIN." ;;
+esac
+ext=""
+[ "$os" = windows ] && ext=".exe"
+# Windows on ARM runs the x64 build under emulation.
+[ "$os" = windows ] && arch=x64
+
+HOME_DIR="${STEER_HOME:-${HOME:-$USERPROFILE}/.steer}"
+DIR="$HOME_DIR/bin/$VERSION"
+BIN="$DIR/steer$ext"
+
+if [ ! -x "$BIN" ]; then
+  # A cargo build next to the plugin (when installed from a local clone).
+  for dev in "$ROOT/../target/release/steer$ext"; do
+    [ -x "$dev" ] && exec "$dev" "$@"
+  done
+  mkdir -p "$DIR" || fail "cannot create $DIR"
+  url="https://github.com/$REPO/releases/download/v$VERSION/steer-$os-$arch$ext"
+  tmp="$BIN.part.$$"
+  ok=1
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL --retry 2 -o "$tmp" "$url" || ok=0
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q -O "$tmp" "$url" || ok=0
+  else
+    fail "need curl or wget to download $url"
+  fi
+  if [ "$ok" = 0 ] || [ ! -s "$tmp" ]; then
+    rm -f "$tmp"
+    fail "could not download $url"
+  fi
+  chmod +x "$tmp"
+  mv -f "$tmp" "$BIN"
+  # macOS: a binary fetched by curl has no quarantine flag, but clear it just in case.
+  [ "$os" = macos ] && xattr -d com.apple.quarantine "$BIN" 2>/dev/null
+fi
+
+exec "$BIN" "$@"
